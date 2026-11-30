@@ -1,41 +1,9 @@
+# Клонируйте репозиторий
+git clone https://github.com/nikitalis1777/PrankCamera.git
+cd PrankCamera
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camera Prank</title>
-</head>
-<body style="background:#111;color:white;text-align:center;font-family:Arial;padding:25px">
-<h1>📸 Camera Prank</h1>
-<p>بۆ وێنەگرتن، ڕێگە بە کامێرا بدە</p>
-<video id="cam" autoplay playsinline width="300"></video>
-<br><br>
-<button onclick="startCamera()">Open Camera</button>
-<button onclick="takePhoto()">Take Photo</button>
-<br><br>
-<canvas id="photo" width="300" height="225"></canvas>
-<br>
-<a id="download" style="color:white" download="my-photo.png"></a>
-<script>
-let stream;
-async function startCamera(){
- try {
-  stream=await navigator.mediaDevices.getUserMedia({video:true});
-  document.getElementById('cam').srcObject=stream;
- } catch(e) {
-  alert('Camera permission was not granted.');
- }
-}
-function takePhoto(){
- if(!stream){alert('First open the camera');return;}
- const video=document.getElementById('cam');
- const canvas=document.getElementById('photo');
- canvas.getContext('2d').drawImage(video,0,0,300,225);
- const link=document.getElementById('download');
- link.href=canvas.toDataURL('image/png');
- link.textContent='Download your photo';
-}
-</script>
-</body>
-</html>
+# Откройте в Android Studio
+# File → Open → Выберите папку проекта
+
+# Соберите APK
+# Build → Build Bundle(s) / APK(s) → Build APK(s)
